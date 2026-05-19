@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Fiha ❤️</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff0f3; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            position: fixed; 
+        }
+
+        /* Floating Hearts in Background */
+        .floating-emoji {
+            position: absolute;
+            font-size: 25px;
+            bottom: -50px;
+            animation: floatUp linear infinite;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Responsive Container */
+        .responsive-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 60%;
+        }
+
+        @media (max-width: 450px) {
+            .responsive-container { transform: scale(0.9); }
+        }
+        @media (max-width: 380px) {
+            .responsive-container { transform: scale(0.8); }
+        }
+        @media (max-width: 320px) {
+            .responsive-container { transform: scale(0.7); }
+        }
+
+        /* Envelope Wrapper */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            transform: scale(0);
+            opacity: 0;
+            animation: envelopeEnter 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes envelopeEnter {
+            0% { transform: translateY(150px) scale(0.5); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        /* Golapi Envelope Base */
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background-color: #ff85a2;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            perspective: 800px;
+        }
+
+        /* Front Pocket */
+        .pocket {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 0;
+            border-bottom: 110px solid #ff6b8f;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            z-index: 3;
+        }
+        
+        .pocket::before {
+            content: ''; position: absolute;
+            top: -110px; left: -160px;
+            border-left: 160px solid #ff4d79;
+            border-top: 110px solid transparent; border-bottom: 110px solid transparent;
+        }
+        .pocket::after {
+            content: ''; position: absolute;
+            top: -110px; left: 0px;
+            border-right: 160px solid #ff4d79;
+            border-top: 110px solid transparent; border-bottom: 110px solid transparent;
+        }
+
+        /* Front Multiple Red Heart Emojis Decoration (Kham vore) */
+        .front-emojis {
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .front-emojis span {
+            position: absolute;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+            color: #d63031; /* Traditional red color */
+        }
+
+        /* Top Flap */
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            border-top: 120px solid #ff3366;
+            border-left: 160px solid transparent; border-right: 160px solid transparent;
+            transform-origin: top;
+            transform-style: preserve-3d;
+            z-index: 5;
+            transition: transform 0.8s ease-in-out, z-index 0s 0.4s;
+        }
+
+        /* The Letter */
+        .letter {
+            position: absolute;
+            bottom: 5px; left: 15px;
+            width: 290px;
+            height: 210px; 
+            background-color: #fff9fa;
+            border-radius: 12px;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 2; 
+            transition: transform 1s ease-in-out;
+        }
+
+        .letter h2 {
+            color: #900C3F;
+            margin-top: 5px; 
+            margin-bottom: 10px;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        .letter p {
+            color: #d63031;
+            font-size: 14px;
+            line-height: 1.5;
+            font-style: italic;
+            margin: 0;
+        }
+
+        /* Animation Classes */
+        .wrapper.open-flap .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .wrapper.pull-letter .letter {
+            transform: translateY(-115px); 
+        }
+
+        /* --- Lovely Buttons Styling --- */
+        .button-container {
+            position: absolute;
+            bottom: 50px;
+            display: flex;
+            gap: 20px;
+            z-index: 20; 
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 2s;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .lovely-btn {
+            background-color: #e03131; 
+            color: #fff;
+            border: 2px solid #b71c1c;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            font-style: italic;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(224, 49, 49, 0.4);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .lovely-btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(183, 28, 28, 0.5);
+        }
+
+        .lovely-btn:active {
+            transform: translateY(2px) scale(0.95);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="responsive-container">
+        <div class="wrapper" id="envelopeWrapper">
+            <div class="envelope">
+                
+                <div class="letter">
+                    <h2>Dear Fiha,</h2>
+                    <p>
+                        Tomake ami thik kotota bhalobashi, ta hoyto kono shobdo ba bhasha diye bojhate parbo na.tobe eituku bolte pari.... 
+                       ai Moneri Shimanay Tumi Chara Keo nai
+Aral Hole Jeno More Jai!💖
+                    </p>
+                </div>
+
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                
+                <div class="front-emojis">
+                    <span style="bottom: 25px; left: 10px; font-size: 26px; transform: rotate(-15deg);">❤️</span>
+                    <span style="bottom: 40px; right: 10px; font-size: 24px; transform: rotate(25deg);">❤️</span>
+                    <span style="bottom: 80px; left: 30px; font-size: 22px; transform: rotate(-10deg);">❤️</span>
+                    <span style="bottom: 75px; right: 35px; font-size: 28px; transform: rotate(15deg);">❤️</span>
+                    <span style="bottom: 15px; left: 30%; font-size: 24px; transform: rotate(-5deg);">❤️</span>
+                    <span style="bottom: 20px; right: 28%; font-size: 22px; transform: rotate(12deg);">❤️</span>
+                    <span style="bottom: 95px; left: 45%; font-size: 20px; transform: rotate(5deg);">❤️</span>
+                    <span style="bottom: 50px; left: 15%; font-size: 18px;">❤️</span>
+                    <span style="bottom: 55px; right: 18%; font-size: 20px;">❤️</span>
+                    <span style="bottom: 5px; left: 48%; font-size: 16px;">❤️</span>
+                    
+                    <span style="bottom: 40px; left: 50%; transform: translateX(-50%); font-size: 55px;">❤️</span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="lovely-btn" id="btnOpen">Open 💌</button>
+        <button class="lovely-btn" id="btnClose">Close 🎀</button>
+    </div>
+
+    <script>
+        const wrapper = document.getElementById('envelopeWrapper');
+        const btnOpen = document.getElementById('btnOpen');
+        const btnClose = document.getElementById('btnClose');
+        
+        let isAnimating = false;
+
+        btnOpen.addEventListener('click', function() {
+            if (isAnimating || wrapper.classList.contains('open-flap')) return;
+            isAnimating = true;
+
+            wrapper.classList.add('open-flap');
+
+            setTimeout(function() {
+                wrapper.classList.add('pull-letter');
+                isAnimating = false;
+            }, 800);
+        });
+
+        btnClose.addEventListener('click', function() {
+            if (isAnimating || !wrapper.classList.contains('pull-letter')) return;
+            isAnimating = true;
+
+            wrapper.classList.remove('pull-letter');
+
+            setTimeout(function() {
+                wrapper.classList.remove('open-flap');
+                isAnimating = false;
+            }, 1000);
+        });
+
+
+        // Background Floating Emojis (Shudhu aager moto hearts, kono face emoji nai)
+        const emojis = ['❤️', '💖', '💗', '💓', '💕', '💘'];
+        
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 3 + 3 + 's';
+            
+            document.body.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 6000);
+        }
+
+        setInterval(createEmoji, 300);
+    </script>
+</body>
+</html>

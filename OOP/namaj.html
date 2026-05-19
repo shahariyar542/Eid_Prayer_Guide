@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ঈদুল আযহার নামাজ সিমুলেশন | By Shahariyar</title>
+    
+    <!-- Google Fonts for Beautiful Bengali Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #047857; /* Deep Emerald */
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --bg-color: #ecfdf5;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 25px;
+            padding: 0 1.5rem;
+            flex: 1;
+        }
+
+        /* Text Panel */
+        .text-panel {
+            flex: 1;
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-top: 5px solid var(--primary);
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        #step-title {
+            color: var(--primary-dark);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        #step-desc {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Professional Buttons */
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #next-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(4, 120, 87, 0.3);
+            flex: 1;
+        }
+
+        #next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(4, 120, 87, 0.4);
+        }
+
+        #next-btn:active { transform: translateY(1px) scale(0.98); }
+
+        #prev-btn {
+            background-color: #e5e7eb;
+            color: var(--text-main);
+        }
+
+        #prev-btn:hover:not(:disabled) {
+            background-color: #d1d5db;
+            transform: translateY(-2px);
+        }
+
+        #prev-btn:active:not(:disabled) { transform: translateY(1px) scale(0.98); }
+        #prev-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Visual Panel */
+        .visual-panel {
+            flex: 1;
+            background: linear-gradient(180deg, #1e293b, #0f172a);
+            border-radius: 16px;
+            position: relative;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            min-height: 450px;
+        }
+
+        .visual-label {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            color: #a7f3d0;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* 3D Prayer Mat (Janamaz) */
+        .mat {
+            position: absolute;
+            bottom: 50px;
+            width: 300px;
+            height: 120px;
+            background: linear-gradient(135deg, #065f46, #047857);
+            border: 3px solid #10b981;
+            border-radius: 10px;
+            transform: perspective(600px) rotateX(70deg);
+            box-shadow: 0 20px 20px rgba(0,0,0,0.5);
+        }
+
+        /* =========================================
+           ADVANCED JOINT-BASED PUPPET ANIMATION
+           ========================================= */
+        .puppet-wrapper {
+            position: absolute;
+            bottom: 120px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .body-part {
+            position: absolute;
+            background-color: #f8fafc;
+            border-radius: 20px;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Joints & Structure */
+        .torso {
+            width: 28px;
+            height: 100px;
+            left: 0;
+            top: -100px; /* Pivots from hip */
+            transform-origin: bottom center; 
+            z-index: 2;
+        }
+
+        .head {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            left: -8px;
+            top: -55px; /* Attached to top of torso */
+            transform-origin: bottom center;
+        }
+
+        .arm-upper {
+            width: 14px;
+            height: 55px;
+            left: 7px;
+            top: 5px; /* Attached to shoulder */
+            transform-origin: top center;
+            z-index: 3;
+        }
+
+        .arm-lower {
+            width: 12px;
+            height: 50px;
+            left: 1px;
+            top: 45px; /* Attached to elbow */
+            transform-origin: top center;
+        }
+
+        .leg-upper {
+            width: 18px;
+            height: 70px;
+            left: 5px;
+            top: 0; /* Attached to hip */
+            transform-origin: top center;
+            z-index: 1;
+        }
+
+        .leg-lower {
+            width: 14px;
+            height: 70px;
+            left: 2px;
+            top: 60px; /* Attached to knee */
+            transform-origin: top center;
+        }
+
+        /* --- ACCURATE POSES --- */
+        
+        /* 1. Qiyam (Standing, Hands Folded) */
+        .pose-qiyam { transform: translateY(0) translateX(0); }
+        .pose-qiyam .torso { transform: rotate(2deg); }
+        .pose-qiyam .head { transform: rotate(0deg); }
+        .pose-qiyam .arm-upper { transform: rotate(15deg); }
+        .pose-qiyam .arm-lower { transform: rotate(-70deg); } /* Hands on navel */
+        .pose-qiyam .leg-upper { transform: rotate(0deg); }
+        .pose-qiyam .leg-lower { transform: rotate(0deg); }
+
+        /* 2. Takbeer (Hands to Ears) */
+        .pose-takbeer { transform: translateY(0); }
+        .pose-takbeer .torso { transform: rotate(2deg); }
+        .pose-takbeer .head { transform: rotate(0deg); }
+        .pose-takbeer .arm-upper { transform: rotate(-140deg); } /* Arms up */
+        .pose-takbeer .arm-lower { transform: rotate(-30deg); }
+        .pose-takbeer .leg-upper { transform: rotate(0deg); }
+        .pose-takbeer .leg-lower { transform: rotate(0deg); }
+
+        /* 3. Ruku (90-degree Bowing) */
+        .pose-ruku { transform: translateY(0) translateX(-20px); } /* Hips push back slightly */
+        .pose-ruku .torso { transform: rotate(90deg); } /* Perfect 90 degree back */
+        .pose-ruku .head { transform: rotate(-85deg) translate(-5px, 10px); } /* Looking down */
+        .pose-ruku .arm-upper { transform: rotate(-75deg); } /* Reaching to knees */
+        .pose-ruku .arm-lower { transform: rotate(-15deg); }
+        .pose-ruku .leg-upper { transform: rotate(0deg); } /* Legs straight */
+        .pose-ruku .leg-lower { transform: rotate(0deg); }
+
+        /* 4. Sijdah (Prostration) */
+        .pose-sijdah { transform: translateY(115px) translateX(-25px); }
+        .pose-sijdah .torso { transform: rotate(110deg); }
+        .pose-sijdah .head { transform: rotate(-50deg) translate(-15px, 15px); }
+        .pose-sijdah .arm-upper { transform: rotate(-30deg); }
+        .pose-sijdah .arm-lower { transform: rotate(90deg); }
+        .pose-sijdah .leg-upper { transform: rotate(85deg); } /* Knees on ground */
+        .pose-sijdah .leg-lower { transform: rotate(-85deg); } /* Calves flat */
+
+        /* 5. Jalsa (Sitting on Knees) */
+        .pose-jalsa { transform: translateY(75px) translateX(-15px); }
+        .pose-jalsa .torso { transform: rotate(5deg); } /* Sitting straight */
+        .pose-jalsa .head { transform: rotate(0deg); }
+        .pose-jalsa .arm-upper { transform: rotate(15deg); }
+        .pose-jalsa .arm-lower { transform: rotate(-5deg); } /* Hands on thighs */
+        .pose-jalsa .leg-upper { transform: rotate(85deg); }
+        .pose-jalsa .leg-lower { transform: rotate(-85deg); }
+
+        /* Professional Footer */
+        footer {
+            background-color: #111827;
+            color: #9ca3af;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            font-size: 1rem;
+        }
+        .dev-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+        .dev-name {
+            color: #34d399;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+            .container {
+                flex-direction: column;
+                margin: 1rem auto;
+            }
+            .visual-panel {
+                min-height: 400px;
+                order: -1; /* Mobile এ ভিজ্যুয়াল আগে দেখাবে */
+            }
+            #step-title { font-size: 1.6rem; }
+            #step-desc { font-size: 1.1rem; }
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>ঈদুল আযহার নামাজের প্র্যাকটিক্যাল গাইড</h1>
+</header>
+
+<div class="container">
+    <div class="text-panel">
+        <div class="badge" id="step-badge">প্রস্তুতি</div>
+        <h2 id="step-title"></h2>
+        <p id="step-desc"></p>
+        
+        <div class="controls">
+            <button id="prev-btn" onclick="changeStep(-1)">আগের ধাপ</button>
+            <button id="next-btn" onclick="changeStep(1)">পরের ধাপ</button>
+        </div>
+    </div>
+
+    <div class="visual-panel">
+        <div class="visual-label" id="pose-name">অবস্থান: ক্বিয়াম (দাঁড়ানো)</div>
+        
+        <!-- 3D Prayer Mat -->
+        <div class="mat"></div>
+
+        <!-- Advanced Joint-Based Puppet -->
+        <div class="puppet-wrapper pose-qiyam" id="prayer-puppet">
+            <!-- Hip Joint (Root) -->
+            <div class="body-part torso">
+                <div class="body-part head"></div>
+                <!-- Arm Joint -->
+                <div class="body-part arm-upper">
+                    <div class="body-part arm-lower"></div>
+                </div>
+            </div>
+            <!-- Leg Joint -->
+            <div class="body-part leg-upper">
+                <div class="body-part leg-lower"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 Interactive Prayer Guide</p>
+    <div class="dev-badge">
+        Developed with 💻 by <span class="dev-name">Shahariyar Khan Rashad</span>
+    </div>
+</footer>
+
+<script>
+    const steps = [
+        {
+            badge: "ধাপ ১",
+            title: "নিয়ত ও তাকবীরে তাহরিমা",
+            desc: "ঈদুল আযহার ২ রাকাত ওয়াজিব নামাজ ৬টি অতিরিক্ত তাকবীরের সাথে পড়ার নিয়ত করে 'আল্লাহু আকবার' বলে হাত বাঁধতে হবে। (ডান হাত বাম হাতের উপর থাকবে)।",
+            poseClass: "pose-qiyam",
+            poseName: "অবস্থান: ক্বিয়াম (হাত বাঁধা)"
+        },
+        {
+            badge: "ধাপ ২",
+            title: "ছানা পাঠ",
+            desc: "হাত বাঁধার পর নীরবে ছানা পড়তে হবে: 'সুবহানাকাল্লাহুম্মা ওয়া বিহামদিকা, ওয়া তাবারাকাসমুকা, ওয়া তা'আলা জাদ্দুকা, ওয়া লা ইলাহা গাইরুক...'",
+            poseClass: "pose-qiyam", 
+            poseName: "অবস্থান: ক্বিয়াম (ছানা পাঠ)"
+        },
+        {
+            badge: "ধাপ ৩",
+            title: "অতিরিক্ত ৩ তাকবীর",
+            desc: "প্রথম ও দ্বিতীয় বার 'আল্লাহু আকবার' বলে কান পর্যন্ত হাত উঠিয়ে ছেড়ে দিন। তৃতীয় বার 'আল্লাহু আকবার' বলে হাত উঠিয়ে আবার আগের মতো নাভির নিচে হাত বাঁধুন।",
+            poseClass: "pose-takbeer",
+            poseName: "অবস্থান: তাকবীর (হাত তোলা)"
+        },
+        {
+            badge: "ধাপ ৪",
+            title: "প্রথম রাকাতের রুকু",
+            desc: "ইমাম সাহেব সূরা ফাতিহা ও অন্য একটি সূরা পড়া শেষে স্বাভাবিক নামাজের মতো 'আল্লাহু আকবার' বলে রুকুতে যাবেন। পিঠ একদম সোজা থাকবে।",
+            poseClass: "pose-ruku",
+            poseName: "অবস্থান: রুকু"
+        },
+        {
+            badge: "ধাপ ৫",
+            title: "সিজদাহ",
+            desc: "রুকু থেকে উঠে 'সামিয়াল্লাহু লিমান হামিদাহ' বলে দাঁড়িয়ে এরপর 'আল্লাহু আকবার' বলে পরপর দুটি সিজদাহ করতে হবে।",
+            poseClass: "pose-sijdah",
+            poseName: "অবস্থান: সিজদাহ"
+        },
+        {
+            badge: "ধাপ ৬",
+            title: "দ্বিতীয় রাকাতের শুরু",
+            desc: "সিজদাহ থেকে উঠে দ্বিতীয় রাকাতের জন্য দাঁড়িয়ে আবার হাত বাঁধতে হবে। এ সময় সূরা পড়া হবে।",
+            poseClass: "pose-qiyam",
+            poseName: "অবস্থান: ক্বিয়াম (দাঁড়ানো)"
+        },
+        {
+            badge: "ধাপ ৭",
+            title: "রুকুর আগের ৩ তাকবীর",
+            desc: "সূরা পড়ার পর রুকুতে যাওয়ার আগে ৩ বার 'আল্লাহু আকবার' বলে কান পর্যন্ত হাত উঠিয়ে ছেড়ে দিতে হবে। এ সময় আর হাত বাঁধা যাবে না, হাত দুই পাশে ছেড়ে রাখতে হবে।",
+            poseClass: "pose-takbeer",
+            poseName: "অবস্থান: তাকবীর (হাত তোলা)"
+        },
+        {
+            badge: "ধাপ ৮",
+            title: "৪র্থ তাকবীর ও রুকু",
+            desc: "চতুর্থ বার 'আল্লাহু আকবার' বলে হাত না উঠিয়ে সরাসরি রুকুতে চলে যেতে হবে।",
+            poseClass: "pose-ruku",
+            poseName: "অবস্থান: রুকু"
+        },
+        {
+            badge: "শেষ ধাপ",
+            title: "শেষ বৈঠক ও সালাম",
+            desc: "রুকু ও সিজদাহ শেষে বসে তাশাহহুদ, দরূদ ও দোয়া মাসুরা পড়ে প্রথমে ডান দিকে ও পরে বাম দিকে সালাম ফিরিয়ে নামাজ শেষ করতে হবে।",
+            poseClass: "pose-jalsa",
+            poseName: "অবস্থান: শেষ বৈঠক (বসা)"
+        }
+    ];
+
+    let currentStep = 0;
+
+    function updateDisplay() {
+        // Update Text Content
+        document.getElementById("step-badge").innerText = steps[currentStep].badge;
+        document.getElementById("step-title").innerText = steps[currentStep].title;
+        document.getElementById("step-desc").innerText = steps[currentStep].desc;
+        document.getElementById("pose-name").innerText = steps[currentStep].poseName;
+        
+        // Button Logic
+        document.getElementById("prev-btn").disabled = currentStep === 0;
+        
+        // Update Puppet Animation
+        const puppet = document.getElementById("prayer-puppet");
+        puppet.className = "puppet-wrapper " + steps[currentStep].poseClass;
+        
+        // Next Button Text change on last step
+        if (currentStep === steps.length - 1) {
+            document.getElementById("next-btn").innerText = "পুনরায় শুরু করুন";
+        } else {
+            document.getElementById("next-btn").innerText = "পরবর্তী ধাপ";
+        }
+    }
+
+    function changeStep(direction) {
+        if (currentStep === steps.length - 1 && direction === 1) {
+            currentStep = 0;
+        } else {
+            currentStep += direction;
+        }
+        updateDisplay();
+    }
+
+    // Initialize first step
+    updateDisplay();
+</script>
+
+</body>
+</html>
